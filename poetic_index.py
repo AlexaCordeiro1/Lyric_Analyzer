@@ -23,8 +23,10 @@ def poetic_score(words, sensory_table, common_table):
     total = len(words)
 
     if total == 0:
-        empty = {}
-        return empty
+        return {"Score": 0, 
+                "TTR": 0,
+                "Sensory": 0,
+                "Rare": 0}
     
     unique = HashTable()
     sensory_count = 0
@@ -57,9 +59,9 @@ def poetic_label(score):
     if score >= 60:
         return "Poetic"
     elif score >= 40 and score < 60:
-        return "Somewhat Poetic"
+        return "Somewhat poetic"
     else:
-        return "Not Poetic"
+        return "Not poetic"
     
 
 def rank_songs(songs, sensory_table, common_table):
@@ -67,7 +69,7 @@ def rank_songs(songs, sensory_table, common_table):
 
     for song in songs:
         result = poetic_score(song["words"], sensory_table, common_table)
-        results.append(result["Score"], song["title"], song["album"], result)
+        results.append((result["Score"], song["title"], song["album"], result))
 
     results = sorted(results, key=lambda item: item[0], reverse=True) #lambda -> one line function, when given an item, give back its first element
     return results

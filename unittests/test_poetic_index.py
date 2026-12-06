@@ -4,9 +4,9 @@ from text_utils import load_word_list, load_songs
 
 class TestPoeticIndex(unittest.TestCase):
 
-    def setup(self):
+    def setUp(self):
         self.sensory = build_table(load_word_list("data/Lexicon/sensory_words.txt"))
-        self.commono = build_table(load_word_list("data/Lexicon/common_words.txt"))
+        self.common = build_table(load_word_list("data/Lexicon/common_words.txt"))
 
     def test_build_table(self):
         t = build_table(["velvet", "thunder"])
