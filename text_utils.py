@@ -20,12 +20,12 @@ def split_lines(text):
     lines = []
 
     for line in text.splitlines():
-        line = text.strip(line)
+        line = line.strip()
 
         if line:
             lines.append(line)
 
-    return line
+    return lines
             
 #Reads one word from the word files into a python list and skips blank lines and comments
 def load_word_list(path):
@@ -46,7 +46,7 @@ def load_songs(folder):
     for album in os.listdir(folder):
         album_path = os.path.join(folder, album)
 
-        if album_path is not folder:
+        if not os.path.isdir(album_path):
             continue
         
         for file_name in os.listdir(album_path):
