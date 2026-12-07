@@ -157,4 +157,6 @@
     - I got many errors when coding and making my unittests and had to spend a lot of time trying to figure them out. If I could not figure the bug out on my own, I would paste the error message into Claude and ask it to explain the problem to me, which overall made me more efficient.
 
 9) Key Points and Oral Exam Review Notes
-    -
+    - Hash Table (bootstrap): Uses djb2 hashing, linear probing for collisions, and doubles in size when the load factor raches alpha. This gives O(1) average lookup complexity and I use it for every word vheck.
+    - Performance: My HashTable is about 15x slower than Python's dict, but both end up scaling linearly.
+        - A higher alpha saves memory but causes many more collisions. 
